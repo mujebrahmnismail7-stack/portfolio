@@ -445,9 +445,9 @@ html #intro .ibig{font-family:var(--serif);font-weight:400;letter-spacing:0}
 .story .stxt{position:relative;background:#060606}
 .story .simg{position:relative;overflow:hidden;background:#000}
 .story .simg i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.12);transition:opacity 1s ease,transform 1.6s cubic-bezier(.2,.8,.2,1)}
-.story .simg i.me{background:url(https://lh3.googleusercontent.com/d/1SPSxqP4MAP7FCcTfT4XX_23CY0E1yP28=s0) 50% 100%/auto 94% no-repeat,radial-gradient(ellipse at 50% 70%,#1d1d1d,#050505 70%)}
+.story .simg i.me{background:url(https://lh3.googleusercontent.com/d/1SPSxqP4MAP7FCcTfT4XX_23CY0E1yP28=s0) 50% 100%/auto 88% no-repeat,#060606}
 .story .simg i.on{opacity:1;transform:scale(1)}
-.story .simg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060606 0,rgba(6,6,6,0) 22%);pointer-events:none}
+.story .simg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#060606 0,rgba(6,6,6,.85) 6%,rgba(6,6,6,0) 26%),linear-gradient(90deg,#060606 0,rgba(6,6,6,0) 22%);pointer-events:none}
 .story .sch{position:absolute;left:clamp(24px,7vw,110px);right:clamp(24px,5vw,80px);top:50%;transform:translateY(-50%) translateY(30px);opacity:0;transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .story .sch.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
 .story .sch .lb{font:500 10.5px Inter,sans-serif;letter-spacing:.34em;color:#8C8C8C;text-transform:uppercase}
@@ -468,7 +468,8 @@ html #intro .ibig{font-family:var(--serif);font-weight:400;letter-spacing:0}
  .story{height:300vh}
  .story .stk{grid-template-columns:1fr;grid-template-rows:52% 48%}
  .story .simg{grid-row:1}.story .stxt{grid-row:2}
- .story .simg::after{background:linear-gradient(0deg,#060606 0,rgba(6,6,6,0) 30%)}
+ .story .simg::after{background:linear-gradient(0deg,#060606 0,rgba(6,6,6,.85) 8%,rgba(6,6,6,0) 34%)}
+ .story .simg i.me{background-size:auto 86%,auto}
  .story .sch{top:22px;transform:translateY(20px);left:22px;right:22px}
  .story .sch.on{transform:none}
  .story .sch h2{font-size:clamp(46px,13vw,64px);margin:12px 0}
