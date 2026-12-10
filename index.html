@@ -494,7 +494,12 @@ html #intro .ibig{font-family:var(--serif);font-weight:400;letter-spacing:0}
 .hbg::before{top:clamp(92px,13vh,132px);height:auto;transform-origin:50% 0}
 @media (max-width:760px){.hbg::before{top:48px;height:auto;bottom:26%}}
 .split em{background:none!important;-webkit-text-fill-color:currentColor!important}
-.split em .w{background:linear-gradient(90deg,currentColor 0,currentColor 40%,rgba(255,255,255,.18) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.split em .w{background:linear-gradient(90deg,currentColor 0,currentColor 45%,rgba(255,255,255,.45) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1 em,h2 em{background-image:linear-gradient(90deg,currentColor 0,currentColor 45%,rgba(255,255,255,.45) 100%)}
+.story .simg i{top:68px}
+@media (max-width:760px){.story .simg i{top:60px}}
+@media (hover:none){.hint{display:none}}
+footer a,.tlink{display:inline-block;padding:12px 0;margin:-12px 0}
 .hbg::after{background:linear-gradient(90deg,#000 0,rgba(0,0,0,.92) 30%,rgba(0,0,0,.35) 52%,rgba(0,0,0,0) 70%),linear-gradient(0deg,#060606 0,rgba(6,6,6,0) 22%)}
 .hero .wrap{align-items:flex-start;text-align:left}
 .hero h1{max-width:min(50vw,720px);text-align:left;font-size:clamp(56px,7.4vw,124px)}
