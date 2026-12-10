@@ -6,7 +6,7 @@
 <title>Work with me · Mujeeb Rahman Ismail — Videographer, Dubai</title>
 <meta name="description" content="Portfolio of Mujeeb Rahman Ismail — videographer, video editor and photographer in Dubai. Real estate films, event coverage and social reels.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{--accent:#C8C8C8;--accent2:#F5F5F5;--bg:#050505;--bg2:#0A0A0A;--card:#0E0E0E;--line:#1F1F1F;--text:#F5F5F5;--muted:#A6A6A6;--dim:#A6A6A6}
 *{box-sizing:border-box}
@@ -383,6 +383,60 @@ header.open .menu-btn span:last-child{transform:translateY(-4px) rotate(-45deg)}
 .vframe iframe{width:100%;height:100%;border:0;display:block}
 .vcap{margin:0;color:var(--muted);font-size:14px;text-align:center}
 .vclose{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,20,20,.9);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:2}
+</style>
+<style id="theme">
+/* ===== THEME: cinematic serif (FORGE-style) ===== */
+:root{--bg:#060606;--bg2:#0A0A0A;--card:#0C0C0C;--line:rgba(255,255,255,.09);--muted:#9A9A9A;--serif:"Instrument Serif",Georgia,"Times New Roman",serif}
+body{background:#060606}
+.ambient{display:none}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;text-transform:none}
+h2{font-size:clamp(44px,6.4vw,92px);line-height:.98}
+h1 em,h2 em{font-style:normal;color:inherit;background:linear-gradient(90deg,currentColor 0,currentColor 40%,rgba(255,255,255,.18) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h3{font-family:Inter,sans-serif;font-weight:500;letter-spacing:.01em}
+/* labels + buttons: tiny tracked caps */
+.eyebrow{background:none;border:0;padding:0;gap:10px;font-family:Inter,sans-serif;font-weight:500;font-size:10.5px;letter-spacing:.34em;color:#8C8C8C}
+.eyebrow::before{width:22px;height:1px;border-radius:0;background:#8C8C8C;box-shadow:none}
+.btn{font-family:Inter,sans-serif;text-transform:uppercase;letter-spacing:.24em;font-size:10.5px;font-weight:600;border-radius:0!important;padding:14px 24px}
+.btn.solid{background:#F2F2F2;color:#060606;box-shadow:none}
+.btn.solid:hover{box-shadow:0 0 0 1px #fff,0 10px 40px rgba(255,255,255,.18)}
+.btn.ghost{background:transparent;border:0;color:#EDEDED;box-shadow:none;
+ background-image:linear-gradient(#EDEDED,#EDEDED),linear-gradient(#EDEDED,#EDEDED),linear-gradient(#EDEDED,#EDEDED),linear-gradient(#EDEDED,#EDEDED),linear-gradient(#EDEDED,#EDEDED),linear-gradient(#EDEDED,#EDEDED),linear-gradient(#EDEDED,#EDEDED),linear-gradient(#EDEDED,#EDEDED);
+ background-size:10px 1px,1px 10px,10px 1px,1px 10px,10px 1px,1px 10px,10px 1px,1px 10px;background-repeat:no-repeat;
+ background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;outline:1px solid rgba(255,255,255,.14);outline-offset:-1px}
+.btn.ghost:hover{outline-color:rgba(255,255,255,.35)}
+/* nav */
+header.scrolled{background:rgba(6,6,6,.82)}
+.logo{font-family:var(--serif)!important;font-weight:400!important;font-size:22px!important;letter-spacing:.01em}
+nav .links a:not(.btn){font-family:Inter,sans-serif;text-transform:uppercase;letter-spacing:.24em;font-size:10.5px;font-weight:500}
+/* cards: flat, hairline, square */
+.spot,.proj,.price,.tcard{border-radius:2px!important;background:#0B0B0B;border-color:rgba(255,255,255,.08);box-shadow:none}
+/* hero: full-bleed cinematic stills */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:0!important}
+.hero .waves,.hero .streak,.hero .planet-zone,.hero .hdust{display:none!important}
+.hero .wrap{padding-top:90px;padding-bottom:110px}
+.hbg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#000}
+.hbg i{position:absolute;inset:-4%;background:center/cover no-repeat;opacity:0;transition:opacity 1.6s ease;animation:kb 14s ease-in-out infinite alternate;filter:grayscale(.15) contrast(1.05)}
+.hbg i.on{opacity:1}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-1%,-1%)}}
+.hbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,.35),rgba(0,0,0,.82) 75%),linear-gradient(180deg,rgba(6,6,6,.55),rgba(6,6,6,.2) 40%,#060606 100%)}
+.hero h1{font-weight:400;font-size:clamp(56px,9.5vw,150px);line-height:.92;letter-spacing:-.01em}
+.hero h1 em{font-style:normal}
+.hero .tagline{font-family:Inter,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.3em;font-size:11px;color:#CFCFCF;margin-top:6px}
+.hero .sub{color:#B5B5B5}
+.hero .pill{border-radius:0;border-color:rgba(255,255,255,.18);background:rgba(0,0,0,.35);backdrop-filter:blur(8px);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.hero .pill span{border-radius:0!important}
+.hscroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:2;font:500 10px Inter,sans-serif;letter-spacing:.34em;color:#9A9A9A;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hscroll::after{content:"";width:1px;height:38px;background:linear-gradient(#fff,transparent);animation:hsd 2s ease-in-out infinite}
+@keyframes hsd{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.frame-zone{margin-top:0!important;padding-top:40px}
+.frame{border-radius:2px!important;background:#0B0B0B!important;box-shadow:0 40px 120px rgba(0,0,0,.8)!important}
+/* page progress line */
+.pprog{position:fixed;left:0;bottom:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#EDEDED;z-index:70;pointer-events:none}
+/* intro type */
+html #intro .ihead .n,html #intro .ihead .s{font-family:var(--serif);font-weight:400;font-style:normal;text-transform:none;letter-spacing:-.005em;font-size:clamp(44px,6vw,92px);line-height:.95}
+html #intro .ihead .s{color:#9A9A9A}
+html #intro .ibig{font-family:var(--serif);font-weight:400;letter-spacing:0}
+@media (max-width:760px){html #intro .ihead .n,html #intro .ihead .s{font-size:clamp(38px,11vw,56px)}.hero h1{font-size:clamp(50px,15vw,72px)}}
 </style>
 </head>
 <body>
@@ -989,5 +1043,6 @@ scene.addEventListener('mousemove', e => {
 scene.addEventListener('mouseleave', () => tilt.style.transform = 'rotateX(-8deg)');
 }
 </script>
+<script>(function(){var pp=document.createElement("div");pp.className="pprog";document.body.appendChild(pp);addEventListener("scroll",function(){var m=document.documentElement.scrollHeight-innerHeight;pp.style.transform="scaleX("+(m>0?scrollY/m:0)+")"},{passive:true})})();</script>
 </body>
 </html>
