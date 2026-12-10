@@ -513,22 +513,20 @@ html #intro .ibig{font-family:var(--serif);font-weight:400;letter-spacing:0}
 </style>
 
 <style id="landing">
-/* landing fade-in */
-@keyframes lnImg{from{opacity:0;transform:scale(1.14);filter:blur(10px) brightness(.4)}to{opacity:1;transform:scale(1.02);filter:none}}
-@keyframes lnUp{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-@keyframes lnDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+/* landing fade-in (smooth) */
+@keyframes lnImg{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:scale(1.02)}}
+@keyframes lnUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes lnFade{from{opacity:0}to{opacity:1}}
-.hbg::before{animation:lnImg 2.2s cubic-bezier(.2,.8,.2,1) both,kbp 18s ease-in-out 2.2s infinite alternate}
-.hero .wrap>*{animation:lnUp 1.1s cubic-bezier(.2,.8,.2,1) both}
-.hero .wrap>*:nth-child(1){animation-delay:.55s}
-.hero .wrap>*:nth-child(2){animation-delay:.7s}
-.hero .wrap>*:nth-child(3){animation-delay:.9s}
-.hero .wrap>*:nth-child(4){animation-delay:1.05s}
-.hero .wrap>*:nth-child(5){animation-delay:1.2s}
+html body .hero .hbg::before{animation:lnImg 3s cubic-bezier(.25,.1,.25,1) both,kbp 18s ease-in-out 3s infinite alternate}
+.hero .wrap>*{animation:lnUp 1.8s cubic-bezier(.25,.1,.25,1) both}
+.hero .wrap>*:nth-child(1){animation-delay:.9s}
+.hero .wrap>*:nth-child(2){animation-delay:1.1s}
+.hero .wrap>*:nth-child(3){animation-delay:1.3s}
+.hero .wrap>*:nth-child(4){animation-delay:1.5s}
+.hero .wrap>*:nth-child(5){animation-delay:1.7s}
 .hero .wrap .rv,.hero .wrap .split .w{opacity:1;filter:none;transform:none;transition:none}
-html body .hero .hbg::before{animation:lnImg 2.2s cubic-bezier(.2,.8,.2,1) both,kbp 18s ease-in-out 2.2s infinite alternate}
-header{animation:lnDown .9s cubic-bezier(.2,.8,.2,1) 1.3s both}
-.hscroll{animation:lnFade 1s ease 1.8s both}
+header{animation:lnFade 1.6s ease 1.9s both}
+.hscroll{animation:lnFade 1.6s ease 2.4s both}
 @media (prefers-reduced-motion:reduce){.hbg::before,.hero .wrap>*,header,.hscroll{animation:none!important}}
 </style>
 </head>
