@@ -1299,5 +1299,35 @@ scene.addEventListener('mousemove', e => {
 scene.addEventListener('mouseleave', () => tilt.style.transform = 'rotateX(-8deg)');
 }
 </script>
+<style id="scrollfx-css">
+.hero{--hp:0}
+.hbg{transform:translate3d(0,calc(var(--hp)*22vh),0) scale(calc(1 + var(--hp)*.06));opacity:calc(1 - var(--hp)*.75);will-change:transform,opacity}
+.hero .wrap{transform:translate3d(0,calc(var(--hp)*-14vh),0);opacity:calc(1 - var(--hp)*1.5);will-change:transform,opacity}
+.hscroll{opacity:calc(1 - var(--hp)*4)}
+.story{--sp:0}
+.story .simg i.on{transform:scale(calc(1 + var(--sp)*.09)) translate3d(0,calc(var(--sp)*-2%),0)}
+.pfx{will-change:transform;transition:opacity .9s cubic-bezier(.2,.8,.2,1),filter .9s cubic-bezier(.2,.8,.2,1)!important}
+@media (prefers-reduced-motion:reduce){.hbg,.hero .wrap{transform:none!important;opacity:1!important}.story .simg i.on{transform:none}}
+</style>
+<script id="scrollfx">
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var hero=document.querySelector('.hero'), story=document.getElementById('story'), chs=story?story.querySelectorAll('.sch'):[];
+  var heads=[].slice.call(document.querySelectorAll('main .head h2, main .head .sub, .closer h2, .closer .k'));
+  heads.forEach(function(e){e.classList.add('pfx')});
+  var closer=document.querySelector('.closer h2');
+  function cl(x){return x<0?0:x>1?1:x}
+  var tick=false;
+  function upd(){
+    tick=false; var vh=innerHeight, y=scrollY;
+    if(hero) hero.style.setProperty('--hp',cl(y/(vh*.9)).toFixed(4));
+    if(story){var r=story.getBoundingClientRect(), tot=story.offsetHeight-vh, p=cl(-r.top/tot), seg=p<0.33?p/0.33:p<0.68?(p-0.33)/0.35:(p-0.68)/0.32; story.style.setProperty('--sp',cl(seg).toFixed(4))}
+    for(var i=0;i<heads.length;i++){var e=heads[i], b=e.getBoundingClientRect(); if(b.bottom<-200||b.top>vh+200) continue; var d=(b.top+b.height/2-vh/2)/vh; e.style.transform='translate3d(0,'+(d*-40).toFixed(1)+'px,0)'}
+    if(closer){var cb=closer.getBoundingClientRect(), k=cl(1-(cb.top+cb.height/2-vh/2)/(vh*.6)); closer.style.transform='scale('+(0.86+0.14*k).toFixed(3)+')';closer.style.letterSpacing=((1-k)*.04).toFixed(3)+'em'}
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener('resize',upd); upd();
+})();
+</script>
 </body>
 </html>
