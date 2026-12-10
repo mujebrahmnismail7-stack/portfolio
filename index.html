@@ -485,6 +485,32 @@ html #intro .ibig{font-family:var(--serif);font-weight:400;letter-spacing:0}
 .closer .k{font:500 10.5px Inter,sans-serif;letter-spacing:.34em;color:#8C8C8C;text-transform:uppercase}
 .closer h2{font-size:clamp(64px,11vw,170px);line-height:.9;margin:18px 0 34px}
 </style>
+<style id="hero2">
+/* hero portrait */
+.hbg{background:#000}
+.hbg i{display:none}
+.hbg::before{content:"";position:absolute;top:0;bottom:0;right:2vw;height:100%;aspect-ratio:2/3;background:url(https://lh3.googleusercontent.com/d/1g7EhB16hFIlTDlyK7rtW-CBBHR333zCZ=s0) 50% 0/cover no-repeat;animation:kbp 18s ease-in-out infinite alternate;transform-origin:50% 30%;-webkit-mask:linear-gradient(90deg,transparent 0,#000 22%,#000 85%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 22%,#000 85%,transparent 100%)}
+@keyframes kbp{from{transform:scale(1.02)}to{transform:scale(1.08)}}
+.hbg::after{background:linear-gradient(90deg,#000 0,rgba(0,0,0,.92) 30%,rgba(0,0,0,.35) 52%,rgba(0,0,0,0) 70%),linear-gradient(0deg,#060606 0,rgba(6,6,6,0) 22%)}
+.hero .wrap{align-items:flex-start;text-align:left}
+.hero h1{max-width:min(50vw,720px);text-align:left;font-size:clamp(56px,7.4vw,124px)}
+.hero .sub{text-align:left;max-width:500px;margin:0}
+.hero .tagline{text-align:left}
+.hero .ctas{justify-content:flex-start}
+@media (max-width:760px){
+ .hero{align-items:flex-end}
+ .hbg::before{left:0;right:0;width:100%;height:74%;aspect-ratio:auto;background-position:50% 8%;-webkit-mask:linear-gradient(180deg,#000 0,#000 60%,transparent 100%);mask:linear-gradient(180deg,#000 0,#000 60%,transparent 100%)}
+ .hbg::after{background:linear-gradient(0deg,#060606 0,#060606 28%,rgba(6,6,6,.6) 48%,rgba(6,6,6,0) 68%)}
+ .hero .wrap{padding-top:0;padding-bottom:90px}
+ .hero h1{max-width:none}
+ .hero .pill{display:none}
+ .hscroll{display:none}
+ .hero h1{font-size:clamp(46px,13.5vw,64px)}
+}
+/* who I am: same portrait */
+.story .simg i.me{background:url(https://lh3.googleusercontent.com/d/1g7EhB16hFIlTDlyK7rtW-CBBHR333zCZ=s0) 50% 10%/cover no-repeat,#000!important}
+@media (max-width:760px){.story .simg i.me{background-position:50% 6%!important;background-size:cover!important}}
+</style>
 <!--intro-head-start--><script>try{if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-on')}catch(e){}</script>
 <style>
 #intro{display:none}
