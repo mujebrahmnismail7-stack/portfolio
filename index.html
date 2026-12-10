@@ -1369,5 +1369,80 @@ html.ss{scroll-behavior:auto!important}
   addEventListener('keydown',function(){cur=tgt=scrollY});
 })();
 </script>
+<style id="motion2-css">
+.m2{will-change:translate,scale;transform-origin:50% 0}
+.m2img{will-change:translate}
+.kit .tool,.kit .chip{opacity:0;translate:0 22px;transition:opacity .8s cubic-bezier(.2,.8,.2,1),translate .8s cubic-bezier(.2,.8,.2,1),border-color .3s,color .3s}
+.kit.m2go .tool,.kit.m2go .chip{opacity:1;translate:0 0}
+.job .jl li{opacity:0;translate:-18px 0;transition:opacity .8s cubic-bezier(.2,.8,.2,1),translate .8s cubic-bezier(.2,.8,.2,1)}
+.job.m2go .jl li{opacity:1;translate:0 0}
+.homecta .spot .m2line{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform-origin:50% 50%;scale:0 1;pointer-events:none;z-index:2}
+@media (prefers-reduced-motion:reduce){.kit .tool,.kit .chip,.job .jl li{opacity:1;translate:none;transition:none}}
+</style>
+<script id="motion2">
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function cl(x){return x<0?0:x>1?1:x}
+  function ez(t){return 1-Math.pow(1-t,3)}
+  var groups=[
+    {sel:'#services .bento > .spot', y:90, x:40, s:.92},
+    {sel:'#projects > .proj', y:110, x:0, s:.9, img:1},
+    {sel:'#aivids > .proj', y:120, x:0, s:.82, img:1},
+    {sel:'#jobs > .job', y:70, x:0, s:.96},
+    {sel:'#experience .kit > .spot', y:80, x:50, s:.94},
+    {sel:'.homecta .spot', y:90, x:0, s:.86}
+  ];
+  var items=[];
+  function build(){
+    items=[];
+    groups.forEach(function(g){
+      var els=[].slice.call(document.querySelectorAll(g.sel)), rows={};
+      els.forEach(function(e){var t=Math.round(e.offsetTop/10);(rows[t]=rows[t]||[]).push(e)});
+      Object.keys(rows).forEach(function(k){
+        var r=rows[k].sort(function(a,b){return a.offsetLeft-b.offsetLeft}), n=r.length;
+        r.forEach(function(e,c){
+          e.classList.add('m2');
+          var dir=n>1?(c/(n-1))*2-1:0;
+          items.push({e:e,g:g,c:c,dir:dir,img:g.img?e.querySelector('img'):null});
+        });
+      });
+    });
+    items.forEach(function(it){if(it.img)it.img.classList.add('m2img')});
+  }
+  var line=null, hc=document.querySelector('.homecta .spot');
+  if(hc){line=document.createElement('span');line.className='m2line';line.setAttribute('aria-hidden','true');hc.appendChild(line)}
+  var tick=false;
+  function upd(){
+    tick=false;
+    var vh=innerHeight, k=innerWidth<700?.55:1;
+    for(var i=0;i<items.length;i++){
+      var it=items[i], e=it.e, b=e.getBoundingClientRect();
+      if(b.top>vh+300||b.bottom<-300) continue;
+      var p=ez(cl((vh-b.top)/(vh*(.62+it.c*.1))));
+      var q=1-p, g=it.g;
+      e.style.translate=(q*g.x*it.dir*k).toFixed(1)+'px '+(q*g.y*k*(1+it.c*.25)).toFixed(1)+'px';
+      e.style.scale=(g.s+(1-g.s)*p).toFixed(4);
+      if(it.img){var d=(b.top+b.height/2-vh/2)/vh; it.img.style.translate='0 '+(d*-7).toFixed(2)+'%'; it.img.style.scale=(1.14+q*(g.s<.85?.18:.06)).toFixed(3)}
+    }
+    if(hc&&line){var hb=hc.getBoundingClientRect(), lp=ez(cl((vh-hb.top)/(vh*.7))); line.style.scale=lp.toFixed(3)+' 1'; var h2=hc.querySelector('h2'); if(h2) h2.style.letterSpacing=(-.02+(1-lp)*.05).toFixed(3)+'em'}
+  }
+  function go(){
+    tick=false; build(); upd();
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener('resize',function(){requestAnimationFrame(go)});
+  var pj=document.getElementById('projects');
+  if(pj&&window.MutationObserver) new MutationObserver(function(){requestAnimationFrame(go)}).observe(pj,{childList:true});
+  /* staggered children: tools, skills, job bullets */
+  var kit=document.querySelector('#experience .kit');
+  if(kit){[].slice.call(kit.querySelectorAll('.tool,.chip')).forEach(function(x,i){x.style.transitionDelay=(i*.06)+'s, '+(i*.06)+'s, 0s, 0s'})}
+  [].slice.call(document.querySelectorAll('#jobs .job')).forEach(function(j){[].slice.call(j.querySelectorAll('.jl li')).forEach(function(li,i){li.style.transitionDelay=(.15+i*.08)+'s'})});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('m2go');io.unobserve(x.target)}})},{rootMargin:'0px 0px -12% 0px'});
+  if(kit) io.observe(kit);
+  [].slice.call(document.querySelectorAll('#jobs .job')).forEach(function(j){io.observe(j)});
+  if(document.readyState==='complete') go(); else addEventListener('load',go); go();
+})();
+</script>
+
 </body>
 </html>
