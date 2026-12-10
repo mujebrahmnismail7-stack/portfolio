@@ -492,7 +492,9 @@ html #intro .ibig{font-family:var(--serif);font-weight:400;letter-spacing:0}
 .hbg::before{content:"";position:absolute;top:0;bottom:0;right:2vw;height:100%;aspect-ratio:2/3;background:url(https://lh3.googleusercontent.com/d/1g7EhB16hFIlTDlyK7rtW-CBBHR333zCZ=s0) 50% 0/cover no-repeat;animation:kbp 18s ease-in-out infinite alternate;transform-origin:50% 30%;-webkit-mask:linear-gradient(90deg,transparent 0,#000 22%,#000 85%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 22%,#000 85%,transparent 100%)}
 @keyframes kbp{from{transform:scale(1.02)}to{transform:scale(1.08)}}
 .hbg::before{top:clamp(92px,13vh,132px);height:auto;transform-origin:50% 0}
-@media (max-width:760px){.hbg::before{top:72px;height:auto;bottom:26%}}
+@media (max-width:760px){.hbg::before{top:48px;height:auto;bottom:26%}}
+.split em{background:none!important;-webkit-text-fill-color:currentColor!important}
+.split em .w{background:linear-gradient(90deg,currentColor 0,currentColor 40%,rgba(255,255,255,.18) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hbg::after{background:linear-gradient(90deg,#000 0,rgba(0,0,0,.92) 30%,rgba(0,0,0,.35) 52%,rgba(0,0,0,0) 70%),linear-gradient(0deg,#060606 0,rgba(6,6,6,0) 22%)}
 .hero .wrap{align-items:flex-start;text-align:left}
 .hero h1{max-width:min(50vw,720px);text-align:left;font-size:clamp(56px,7.4vw,124px)}
