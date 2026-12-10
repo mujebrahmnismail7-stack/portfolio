@@ -602,7 +602,7 @@ header{animation:lnFade 1.6s ease 1.9s both}
 <div class="stxt">
 <div class="sch" data-i="0"><div class="lb">01 — Who I am</div><h2>Behind the <span class="fx">Camera</span></h2><p>Dubai videographer, photographer and editor — real estate films, event coverage and social reels, from first shot list to final export.</p></div>
 <div class="sch" data-i="1"><div class="lb">02 — What I shoot</div><h2>Spaces &amp; <span class="fx">Moments</span></h2><p>Walkthroughs and launches for real estate, award nights and corporate events, punchy social reels and AI films.</p><div class="tags"><span>Real estate films</span><span>Event coverage</span><span>Social reels</span><span>AI films</span><span>Full production</span></div></div>
-<div class="sch" data-i="2"><div class="lb">03 — By the numbers</div><h2>Every <span class="fx">Frame</span></h2><div class="nums"><div><b id="snProj">0</b><i>Films</i></div><div><b>5+</b><i>Years</i></div><div><b id="snBr">0</b><i>Brands</i></div></div><a class="btn ghost" href="#work">See the work <span class="ar">→</span></a></div>
+<div class="sch" data-i="2"><div class="lb">03 — By the numbers</div><h2>Every <span class="fx">Frame</span></h2><div class="nums"><div><b id="snProj">500+</b><i>Films</i></div><div><b>5+</b><i>Years</i></div><div><b id="snBr">0</b><i>Brands</i></div></div><a class="btn ghost" href="#work">See the work <span class="ar">→</span></a></div>
 <div class="sidx" id="sidx"><b>01</b> / 03</div>
 </div>
 <div class="simg" aria-hidden="true"><i class="me on"></i><i data-src="1Ax4ZsGlEhszLhV3zACFW1BjOXX6GpJ5f"></i><i data-src="1ElM_Z9cQ7Rf_troFhkl0XFOQv3aUsKPH"></i></div>
@@ -1150,7 +1150,7 @@ const VP = (() => {
   var pp=document.createElement('div'); pp.className='pprog'; document.body.appendChild(pp);
   addEventListener('scroll',function(){var m=document.documentElement.scrollHeight-innerHeight; pp.style.transform='scaleX('+(m>0?scrollY/m:0)+')'},{passive:true});
   var st=document.getElementById('story'); if(!st) return;
-  try{document.getElementById('snProj').textContent=(PROJECTS.length+(typeof AI_VIDEOS!=='undefined'?AI_VIDEOS.length:0))+'';document.getElementById('snBr').textContent=BRANDS.length+''}catch(e){}
+  try{document.getElementById('snProj').textContent='500+';document.getElementById('snBr').textContent=BRANDS.length+''}catch(e){}
   st.querySelectorAll('.simg i[data-src]').forEach(function(i){i.style.backgroundImage='url('+L+i.getAttribute('data-src')+'=w1600)'});
   var chs=st.querySelectorAll('.sch'), ims=st.querySelectorAll('.simg i'), idx=document.getElementById('sidx'), bar=document.getElementById('sbarU'), cur=-1;
   if(reduce){chs.forEach(function(c){c.classList.add('on')});return}
