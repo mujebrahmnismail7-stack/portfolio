@@ -438,6 +438,18 @@ html #intro .ihead .s{color:#9A9A9A}
 html #intro .ibig{font-family:var(--serif);font-weight:400;letter-spacing:0}
 @media (max-width:760px){html #intro .ihead .n,html #intro .ihead .s{font-size:clamp(38px,11vw,56px)}.hero h1{font-size:clamp(50px,15vw,72px)}}
 </style>
+<style id="landing">
+@keyframes lnUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes lnFade{from{opacity:0}to{opacity:1}}
+.phero .wrap>*{animation:lnUp 1.6s cubic-bezier(.25,.1,.25,1) both}
+.phero .wrap>*:nth-child(1){animation-delay:.25s}
+.phero .wrap>*:nth-child(2){animation-delay:.45s}
+.phero .wrap>*:nth-child(3){animation-delay:.65s}
+.phero .wrap>*:nth-child(4){animation-delay:.85s}
+.phero .wrap .rv,.phero .wrap .split .w{opacity:1;filter:none;transform:none;transition:none}
+header{animation:lnFade 1.4s ease 1s both}
+@media (prefers-reduced-motion:reduce){.phero .wrap>*,header{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -1044,5 +1056,111 @@ scene.addEventListener('mouseleave', () => tilt.style.transform = 'rotateX(-8deg
 }
 </script>
 <script>(function(){var pp=document.createElement("div");pp.className="pprog";document.body.appendChild(pp);addEventListener("scroll",function(){var m=document.documentElement.scrollHeight-innerHeight;pp.style.transform="scaleX("+(m>0?scrollY/m:0)+")"},{passive:true})})();</script>
+<style id="motion2-css">
+.pfx{will-change:transform;transition:opacity .9s cubic-bezier(.2,.8,.2,1),filter .9s cubic-bezier(.2,.8,.2,1)!important}
+.m2{will-change:translate,scale;transform-origin:50% 0}
+.extras .addon,.extras .terms li{opacity:0;translate:0 16px;transition:opacity .8s cubic-bezier(.2,.8,.2,1),translate .8s cubic-bezier(.2,.8,.2,1)}
+.extras .spot.m2go .addon,.extras .spot.m2go .terms li{opacity:1;translate:0 0}
+.price .m2bar{position:absolute!important;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);scale:0 1;transition:scale 1.2s cubic-bezier(.2,.8,.2,1) .15s;pointer-events:none;z-index:2}
+.price.m2go .m2bar{scale:1 1}
+@media (prefers-reduced-motion:reduce){.extras .addon,.extras .terms li{opacity:1;translate:none;transition:none}.price .m2bar{display:none}}
+</style>
+<script id="motion2">
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function cl(x){return x<0?0:x>1?1:x}
+  function ez(t){return 1-Math.pow(1-t,3)}
+  var ph=document.querySelector('.phero .wrap');
+  var heads=[].slice.call(document.querySelectorAll('main .head h2, main .head .sub'));
+  heads.forEach(function(e){e.classList.add('pfx')});
+  var ctaH=document.querySelector('.cta h2');
+  var groups=[
+    {sel:'#tgrid > .tcard', y:110, x:0, s:.9},
+    {sel:'#prices > .price', y:110, x:0, s:.9},
+    {sel:'.extras > .spot', y:80, x:50, s:.94},
+    {sel:'.cta .ctas > .btn', y:40, x:0, s:.96}
+  ];
+  var items=[];
+  function build(){
+    items=[];
+    groups.forEach(function(g){
+      var els=[].slice.call(document.querySelectorAll(g.sel)), rows={};
+      els.forEach(function(e){var t=Math.round(e.offsetTop/10);(rows[t]=rows[t]||[]).push(e)});
+      Object.keys(rows).forEach(function(k){
+        var r=rows[k].sort(function(a,b){return a.offsetLeft-b.offsetLeft}), n=r.length;
+        r.forEach(function(e,c){
+          e.classList.add('m2');
+          items.push({e:e,g:g,c:c,dir:n>1?(c/(n-1))*2-1:0});
+        });
+      });
+    });
+    [].slice.call(document.querySelectorAll('#prices > .price')).forEach(function(p){
+      if(!p.querySelector('.m2bar')){var b=document.createElement('span');b.className='m2bar';b.setAttribute('aria-hidden','true');p.appendChild(b)}
+      io.observe(p);
+    });
+  }
+  var tick=false;
+  function upd(){
+    tick=false;
+    var vh=innerHeight, y=scrollY, k=innerWidth<700?.55:1;
+    if(ph){var hp=cl(y/(vh*.8)); ph.style.transform='translate3d(0,'+(hp*-12).toFixed(2)+'vh,0)'; ph.style.opacity=(1-hp*1.3).toFixed(3)}
+    for(var i=0;i<heads.length;i++){var e=heads[i], b=e.getBoundingClientRect(); if(b.bottom<-200||b.top>vh+200) continue; var d=(b.top+b.height/2-vh/2)/vh; e.style.transform='translate3d(0,'+(d*-40).toFixed(1)+'px,0)'}
+    if(ctaH){var cb=ctaH.getBoundingClientRect(), ck=cl(1-(cb.top+cb.height/2-vh/2)/(vh*.6)); ctaH.style.transform='scale('+(0.86+0.14*ck).toFixed(3)+')'; ctaH.style.letterSpacing=(-.025+(1-ck)*.04).toFixed(3)+'em'}
+    for(var j=0;j<items.length;j++){
+      var it=items[j], el=it.e, r=el.getBoundingClientRect();
+      if(r.top>vh+300||r.bottom<-300) continue;
+      var p=ez(cl((vh-r.top)/(vh*(.62+it.c*.1)))), q=1-p, g=it.g;
+      el.style.translate=(q*g.x*it.dir*k).toFixed(1)+'px '+(q*g.y*k*(1+it.c*.25)).toFixed(1)+'px';
+      el.style.scale=(g.s+(1-g.s)*p).toFixed(4);
+    }
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('m2go');io.unobserve(x.target)}})},{rootMargin:'0px 0px -12% 0px'});
+  [].slice.call(document.querySelectorAll('.extras > .spot')).forEach(function(s){
+    [].slice.call(s.querySelectorAll('.addon,.terms li')).forEach(function(x,i){x.style.transitionDelay=(.1+i*.06)+'s'});
+    io.observe(s);
+  });
+  function go(){build();upd()}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener('resize',function(){requestAnimationFrame(go)});
+  ['prices','tgrid'].forEach(function(id){var el=document.getElementById(id); if(el&&window.MutationObserver) new MutationObserver(function(){requestAnimationFrame(go)}).observe(el,{childList:true})});
+  if(document.readyState==='complete') go(); else addEventListener('load',go); go();
+})();
+</script>
+<style id="smooth-css">
+html.ss{scroll-behavior:auto!important}
+.pfx{transition:opacity 1.1s cubic-bezier(.22,.61,.36,1),filter 1.1s cubic-bezier(.22,.61,.36,1)!important}
+</style>
+<script id="smooth">
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!matchMedia('(pointer: fine)').matches) return;            // keep native touch scrolling
+  var root=document.documentElement; root.classList.add('ss');
+  var cur=scrollY, tgt=scrollY, run=false, ours=false, ease=0.085;
+  function max(){return root.scrollHeight-innerHeight}
+  function loop(){
+    var d=tgt-cur; cur+= Math.abs(d)<0.4 ? d : d*ease;
+    ours=true; scrollTo(0,cur);
+    if(cur!==tgt) requestAnimationFrame(loop); else run=false;
+  }
+  function go(){if(!run){run=true;requestAnimationFrame(loop)}}
+  addEventListener('wheel',function(e){
+    if(e.ctrlKey||e.defaultPrevented) return;
+    var el=e.target; while(el&&el!==document.body){var cs=getComputedStyle(el); if(/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight) return; el=el.parentElement}
+    if(document.querySelector('.vmodal:not([hidden])')) return;
+    e.preventDefault();
+    var dy=e.deltaMode===1?e.deltaY*36:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+    tgt=Math.max(0,Math.min(max(),tgt+dy)); go();
+  },{passive:false});
+  addEventListener('scroll',function(){ if(ours){ours=false;return} if(!run){cur=tgt=scrollY} },{passive:true});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
+    var id=a.getAttribute('href'); if(id.length<2) return; var t=document.querySelector(id); if(!t) return;
+    e.preventDefault(); cur=scrollY; tgt=Math.max(0,Math.min(max(),t.getBoundingClientRect().top+scrollY-70)); ease=0.06; go(); setTimeout(function(){ease=0.085},1600);
+    if(history.replaceState) history.replaceState(null,'',id);
+  });
+  addEventListener('keydown',function(){cur=tgt=scrollY});
+})();
+</script>
+
 </body>
 </html>
