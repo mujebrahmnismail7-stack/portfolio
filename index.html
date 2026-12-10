@@ -1321,7 +1321,7 @@ scene.addEventListener('mouseleave', () => tilt.style.transform = 'rotateX(-8deg
   function upd(){
     tick=false; var vh=innerHeight, y=scrollY;
     if(hero) hero.style.setProperty('--hp',cl(y/(vh*.9)).toFixed(4));
-    if(story){var r=story.getBoundingClientRect(), tot=story.offsetHeight-vh, p=cl(-r.top/tot), seg=p<0.33?p/0.33:p<0.68?(p-0.33)/0.35:(p-0.68)/0.32; story.style.setProperty('--sp',cl(seg).toFixed(4))}
+    if(story){var r=story.getBoundingClientRect(), tot=story.offsetHeight-vh, p=cl(-r.top/tot), seg=p<0.33?p/0.33:p<0.68?(p-0.33)/0.35:(p-0.68)/0.32; story.style.setProperty('--sp',cl(seg).toFixed(4));story.classList.toggle('sdone',p>0.96)}
     for(var i=0;i<heads.length;i++){var e=heads[i], b=e.getBoundingClientRect(); if(b.bottom<-200||b.top>vh+200) continue; var d=(b.top+b.height/2-vh/2)/vh; e.style.transform='translate3d(0,'+(d*-40).toFixed(1)+'px,0)'}
     if(closer){var cb=closer.getBoundingClientRect(), k=cl(1-(cb.top+cb.height/2-vh/2)/(vh*.6)); closer.style.transform='scale('+(0.86+0.14*k).toFixed(3)+')';closer.style.letterSpacing=((1-k)*.04).toFixed(3)+'em'}
   }
@@ -1330,6 +1330,9 @@ scene.addEventListener('mouseleave', () => tilt.style.transform = 'rotateX(-8deg
 })();
 </script>
 <style id="smooth-css">
+.story .sbar{display:none!important}
+.story .sidx{transition:opacity .6s ease}
+.story.sdone .sidx{opacity:0}
 html.ss{scroll-behavior:auto!important}
 .story .sch{transition:opacity 1.2s cubic-bezier(.22,.61,.36,1),transform 1.4s cubic-bezier(.22,.61,.36,1)!important}
 .story .simg i{transition:opacity 1.6s cubic-bezier(.22,.61,.36,1),transform 2.2s cubic-bezier(.22,.61,.36,1)!important}
