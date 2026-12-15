@@ -578,6 +578,53 @@ header{animation:lnFade 1.6s ease 1.9s both}
 </section>
 
 <!-- SHOWREEL FRAME -->
+<section class="kit3d" id="kit3d" aria-label="The kit in 3D">
+<style>
+.kit3d{position:relative;height:260vh;background:var(--bg)}
+.kit3d .k3stk{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.kit3d .k3glow{position:absolute;left:50%;top:56%;width:min(70vw,900px);aspect-ratio:2/1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent);pointer-events:none}
+.kit3d .k3floor{position:absolute;left:50%;top:calc(50% + min(18vw,210px));width:min(60vw,760px);height:40px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.9),transparent);filter:blur(6px);opacity:.9}
+.kit3d .k3cam{position:relative;margin-top:clamp(60px,14vh,150px);width:min(70vw,800px);aspect-ratio:600/404;background:url(https://lh3.googleusercontent.com/d/1iVh7-cHXYrn5atiCE2zmZF-1kPlagjJh=s0) 0 0/1000% 600% no-repeat;opacity:0;transition:opacity 1s ease;will-change:background-position,transform}
+.kit3d.ready .k3cam{opacity:1}
+.kit3d .k3head{position:absolute;top:clamp(84px,13vh,130px);left:0;right:0;text-align:center;padding:0 20px}
+.kit3d .k3head .lb{font:500 11px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.kit3d .k3head h2{margin:14px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,92px);line-height:.95;letter-spacing:-.02em;color:#f5f5f5}
+.kit3d .k3tags{position:absolute;left:0;right:0;bottom:clamp(40px,9vh,90px);display:flex;justify-content:center;gap:clamp(18px,4vw,64px);flex-wrap:wrap;padding:0 20px}
+.kit3d .k3tags span{font:500 11px/1.4 Inter,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#d8d8d8;opacity:.15;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease}
+.kit3d .k3tags span.on{opacity:1;transform:none}
+.kit3d .k3tags span b{display:block;font-weight:500;color:var(--muted);letter-spacing:.2em;margin-bottom:6px}
+.kit3d .k3deg{position:absolute;right:clamp(20px,4vw,56px);top:50%;transform:translateY(-50%);font:500 11px/1 Inter,sans-serif;letter-spacing:.2em;color:var(--muted);writing-mode:vertical-rl}
+@media (max-width:760px){.kit3d{height:220vh}.kit3d .k3cam{width:94vw;margin-top:4vh}.kit3d .k3tags span{text-align:center}.kit3d .k3deg{display:none}.kit3d .k3tags{gap:14px 22px}}
+</style>
+<div class="k3stk">
+<div class="k3glow"></div><div class="k3floor"></div>
+<div class="k3head"><div class="lb">The kit</div><h2>Built for Cinema</h2></div>
+<div class="k3cam" role="img" aria-label="3D cinema camera rotating"></div>
+<div class="k3tags"><span><b>01</b>4K cinema capture</span><span><b>02</b>Prime &amp; zoom glass</span><span><b>03</b>Light &amp; sound on set</span></div>
+<div class="k3deg" aria-hidden="true">000°</div>
+</div>
+<script>
+(function(){
+  var sec=document.getElementById('kit3d'); if(!sec) return;
+  var cam=sec.querySelector('.k3cam'), deg=sec.querySelector('.k3deg'), tags=[].slice.call(sec.querySelectorAll('.k3tags span'));
+  var N=60, cols=10, rows=6, last=-1, rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var img=new Image(); img.onload=function(){sec.classList.add('ready')}; img.src='https://lh3.googleusercontent.com/d/1iVh7-cHXYrn5atiCE2zmZF-1kPlagjJh=s0';
+  function set(i){ if(i===last) return; last=i; var c=i%cols, r=(i/cols)|0; cam.style.backgroundPosition=(c/(cols-1)*100)+'% '+(r/(rows-1)*100)+'%'; if(deg) deg.textContent=('00'+Math.round(i*6)).slice(-3)+'°'; }
+  var tick=false, t0=null, auto=0;
+  function upd(){
+    tick=false;
+    var b=sec.getBoundingClientRect(), vh=innerHeight, span=b.height-vh;
+    var p=Math.min(1,Math.max(0,-b.top/span));
+    set(Math.min(N-1,Math.floor(p*N*0.9999)));
+    var s=0.86+0.14*Math.min(1,p*3); cam.style.transform='scale('+s.toFixed(3)+')';
+    tags.forEach(function(t,k){t.classList.toggle('on',p>0.12+k*0.22)});
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener('resize',upd); upd();
+  if(rm){set(0);tags.forEach(function(t){t.classList.add('on')})}
+})();
+</script>
+</section>
 <section class="frame-zone" aria-label="Showreel">
 <div class="wrap">
 <div class="frame" id="frame">
