@@ -778,7 +778,7 @@ header{animation:lnFade 1.6s ease 1.9s both}
 .me3d{position:relative;height:220vh;background:var(--bg)}
 .me3d .m3stk{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
 .me3d .m3glow{position:absolute;right:12%;top:50%;width:min(46vw,620px);aspect-ratio:1;transform:translate(0,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.075),transparent);pointer-events:none}
-.me3d .m3fig{justify-self:center;position:relative;height:min(74vh,780px);margin-top:6vh;aspect-ratio:352/1000;background:url(https://lh3.googleusercontent.com/d/16GI-sFFijGpzwggtlR0lSzlk4EYTGoTT=s0) 0 0/800% 600% no-repeat;opacity:0;transition:opacity 1s ease;will-change:background-position,transform}
+.me3d .m3fig{justify-self:center;position:relative;height:min(74vh,780px);margin-top:6vh;aspect-ratio:352/1000;background:url(https://lh3.googleusercontent.com/d/16cKeRnesQh6THujREUqHSLOPmAqR19t3=s0) 0 0/800% 600% no-repeat;opacity:0;transition:opacity 1s ease;will-change:background-position,transform}
 .me3d.ready .m3fig{opacity:1}
 .me3d .m3fig::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-2%;height:6%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);filter:blur(4px);z-index:-1}
 .me3d .m3txt .lb{font:500 11px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
@@ -800,7 +800,7 @@ header{animation:lnFade 1.6s ease 1.9s both}
   var sec=document.getElementById('me3d'); if(!sec) return;
   var fig=sec.querySelector('.m3fig'), tags=[].slice.call(sec.querySelectorAll('.m3l span'));
   var N=48, cols=8, rows=6, last=-1;
-  var img=new Image(); img.onload=function(){sec.classList.add('ready')}; img.src='https://lh3.googleusercontent.com/d/16GI-sFFijGpzwggtlR0lSzlk4EYTGoTT=s0';
+  var img=new Image(); img.onload=function(){sec.classList.add('ready')}; img.src='https://lh3.googleusercontent.com/d/16cKeRnesQh6THujREUqHSLOPmAqR19t3=s0';
   function set(i){ if(i===last) return; last=i; var c=i%cols, r=(i/cols)|0; fig.style.backgroundPosition=(c/(cols-1)*100)+'% '+(r/(rows-1)*100)+'%'; }
   var tick=false;
   function upd(){
